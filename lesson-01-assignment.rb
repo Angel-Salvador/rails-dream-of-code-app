@@ -11,7 +11,9 @@
 
 puts "\nQuestion 1: "
 
-intro_25_students = Enrollment.where(course_id: 5)
+intro_2025 = Course.find_by(id: 5)
+
+intro_25_students = Enrollment.where(course_id: intro_2025)
 
 intro_25_students.limit(2).each do |enrollment|
   puts "#{enrollment.student.id}, #{enrollment.student.email}"
@@ -26,9 +28,9 @@ end
 
 puts "\nQuestion 2: "
 
-incomplete_students = Enrollment.where(course_id: 5, final_grade: nil)
+incomplete_students = Enrollment.where(course_id: intro_2025, final_grade: nil)
 
-incomplete_mentors = MentorEnrollmentAssignment.where(Enrollment_id: incomplete_students)
+incomplete_mentors = MentorEnrollmentAssignment.where(enrollment_id: incomplete_students)
 
 incomplete_mentors.limit(2).each do |mentor_enrollment_assignments|
   puts "#{mentor_enrollment_assignments.mentor.id}, #{mentor_enrollment_assignments.mentor.email}"
